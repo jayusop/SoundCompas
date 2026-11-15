@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="ko" data-lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SoundCompas — 64-Part GS/GM2 Sound Module VST</title>
+<meta name="description" content="Roland Sound Canvas SC-8850을 모티프로 만든 무료 64파트 GS/GM/GM2 사운드 모듈 플러그인 (VST3 / AU / Standalone, macOS · Windows). A free 64-part GS/GM2 sound module plug-in inspired by the Roland Sound Canvas SC-8850.">
+<meta property="og:title" content="SoundCompas — 64-Part GS/GM2 Sound Module VST">
+<meta property="og:description" content="Free VST3 / AU / Standalone sound module inspired by the Roland Sound Canvas SC-8850 — 64 parts, 4 MIDI ports, GS / GM / GM2, SoundFont 2 playback. macOS and Windows.">
+<meta property="og:image" content="assets/screenshot.png">
+<link rel="icon" href="assets/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#"><img src="assets/icon.png" alt=""><span>Sound<em>Compas</em></span></a>
+    <nav class="links">
+      <a class="hl" href="#sc8850"><span lang="ko">SC-8850 모티프</span><span lang="en">SC-8850 motif</span></a>
+      <a href="#features"><span lang="ko">기능</span><span lang="en">Features</span></a>
+      <a href="#install"><span lang="ko">설치</span><span lang="en">Install</span></a>
+      <a href="#usage"><span lang="ko">사용법</span><span lang="en">Usage</span></a>
+      <a href="#midi"><span lang="ko">MIDI 구현</span><span lang="en">MIDI</span></a>
+      <a href="#build"><span lang="ko">빌드</span><span lang="en">Build</span></a>
+      <a href="#faq">FAQ</a>
+      <a data-link="source" href="#"><span lang="ko">소스 코드</span><span lang="en">Source</span></a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language">
+      <button data-set-lang="ko">KO</button><button data-set-lang="en">EN</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- ================= HERO ================= -->
+<div class="hero stack">
+  <div>
+    <img class="hero-icon" src="assets/icon.png" alt="SoundCompas">
+    <div class="eyebrow" style="margin-top:14px">64-Part GS / GM2 Sound Module · VST3 · AU</div>
+    <h1>
+      <span lang="ko"><span class="kg">SC-8850</span>을 모티프로 만든<br><span class="soft">64파트 사운드 모듈 VST</span></span>
+      <span lang="en">A 64-part sound module VST<br>inspired by the <span class="kg">SC-8850</span></span>
+    </h1>
+    <p class="lead">
+      <span lang="ko">SoundCompas는 <b>Roland Sound Canvas SC-8850</b>을 모티프로 만든 무료 가상 음원 모듈입니다. 64파트 · 4포트 · GS/GM/GM2 · GS SysEx · NRPN까지 SC-8850의 MIDI 구현을 그대로 따르고, 앰버 LCD와 조그 다이얼이 달린 하프랙 프런트 패널을 DAW 안으로 옮겨 왔습니다. 소리는 SoundFont 2 뱅크로 내며, 처음 열면 내장 GM 뱅크로 바로 연주할 수 있습니다.</span>
+      <span lang="en">SoundCompas is a free virtual sound module inspired by the <b>Roland Sound Canvas SC-8850</b>. It follows the SC-8850's MIDI implementation — 64 parts, 4 ports, GS / GM / GM2, GS SysEx and NRPN — and brings its half-rack front panel, amber LCD and jog dial into your DAW. Sounds come from SoundFont 2 banks; open it and the built-in GM bank is ready to play.</span>
+    </p>
+    <div class="cta">
+      <a class="btn primary" data-link="download" href="#">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg>
+        <span lang="ko">macOS용 다운로드</span><span lang="en">Download for macOS</span>
+      </a>
+      <a class="btn primary" data-link="download-win" href="#">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg>
+        <span lang="ko">Windows용 다운로드</span><span lang="en">Download for Windows</span>
+      </a>
+      <a class="btn" href="#sc8850">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h6M6 14h4"/><circle cx="17" cy="12" r="2.5"/></svg>
+        <span lang="ko">SC-8850 모티프 보기</span><span lang="en">The SC-8850 motif</span>
+      </a>
+    </div>
+    <div class="ver" id="ver"></div>
+    <div class="chips" style="margin-top:14px">
+      <span class="chip gold">Inspired by Sound Canvas SC-8850</span>
+      <span class="chip"><b>VST3</b> · <b>AU</b> · <b>Standalone</b></span>
+      <span class="chip">macOS 12+ · Apple Silicon / Intel</span>
+      <span class="chip">Windows 10+ · x64 / ARM64</span>
+      <span class="chip"><span lang="ko">무료</span><span lang="en">Free</span></span>
+    </div>
+  </div>
+
+  <figure class="shot">
+    <img src="assets/screenshot.png" width="1400" height="440" alt="SoundCompas front panel">
+    <figcaption><span lang="ko">SoundCompas 프런트 패널 — 파트 A01–D16, 16채널 레벨 미터, 포트 A–D MIDI IN 표시</span><span lang="en">The SoundCompas front panel — parts A01–D16, 16-channel level meter, MIDI IN lights for ports A–D</span></figcaption>
+  </figure>
+</div>
+
+<!-- ================= SC-8850 SPOTLIGHT ================= -->
+<section id="sc8850" class="first">
+  <div class="spot">
+    <div class="eyebrow" style="margin-bottom:10px">Inspired by Roland Sound Canvas SC-8850</div>
+    <h2><span lang="ko"><span class="kg">SC-8850</span>의 구조와 사용감을 그대로</span><span lang="en">The structure and feel of the <span class="kg">SC-8850</span></span></h2>
+
+    <div class="motif">
+      <div>
+        <p><span lang="ko">SC-8850은 1999년에 나온 Sound Canvas 시리즈의 플래그십으로, 64파트와 4개의 MIDI 포트를 갖춘 GS 음원 모듈입니다. MIDI 음악, 게임 BGM, 노래방 데이터 제작에서 오랫동안 기준 음원으로 쓰였습니다.</span><span lang="en">The SC-8850, released in 1999, was the flagship of the Sound Canvas line: a GS sound module with 64 parts and four MIDI ports. For years it was the reference module for MIDI music, game soundtracks and karaoke data.</span></p>
+        <p><span lang="ko">SoundCompas는 이 장비의 <b>구조와 사용감</b>을 모티프로 삼았습니다. 파트 구성(A01–D16), 4포트 라우팅, GS 리셋으로 시작하는 부팅, 파트별 편집, SysEx로 LCD에 글자와 도트 그림을 띄우는 기능까지 실기와 같은 방식으로 동작합니다. 그래서 SC-8850용으로 만든 64파트 SMF를 열면 그대로 재생됩니다.</span><span lang="en">SoundCompas takes the module's <b>structure and workflow</b> as its motif. Part layout (A01–D16), four-port routing, a boot that ends in a GS reset, per-part editing and SysEx text and dot images on the LCD all behave as they do on the hardware — so a 64-part SMF written for the SC-8850 plays as it was meant to.</span></p>
+        <p><span lang="ko">다만 소리는 Roland의 ROM이 아니라 <b>SoundFont 2 뱅크</b>로 냅니다. 원하는 GS/GM 사운드폰트를 넣어서 쓰는 방식이며, Roland의 펌웨어·ROM·샘플은 들어 있지 않습니다.</span><span lang="en">The sound, however, comes from <b>SoundFont 2 banks</b>, not Roland's ROM. You load the GS / GM SoundFont you like; no Roland firmware, ROM or samples are included.</span></p>
+      </div>
+      <div class="lcd" aria-label="SoundCompas spec">
+        <div class="row"><span class="k">PARTS</span><span>64 (A01–D16)</span></div>
+        <div class="row"><span class="k">MIDI PORTS</span><span>4 (A/B/C/D)</span></div>
+        <div class="row"><span class="k">MODE</span><span>GS · GM · GM2</span></div>
+        <div class="row"><span class="k">SYSEX</span><span>GS DT1 · UNIVERSAL</span></div>
+        <div class="row"><span class="k">NRPN</span><span>GS VIB/TVF/ENV/DRUM</span></div>
+        <div class="row"><span class="k">EFFECTS</span><span>REV·CHO·DLY·EQ·EFX48</span></div>
+        <div class="row"><span class="k">LCD</span><span>TEXT 32CH · 16×16 DOT</span></div>
+        <div class="row"><span class="k">POLYPHONY</span><span>256 VOICES</span></div>
+        <div class="row"><span class="k">SOUND</span><span>SOUNDFONT 2 (.SF2)</span></div>
+      </div>
+    </div>
+
+    <div class="traits">
+      <div class="trait">
+        <h3><span lang="ko">64파트 · 4포트 멀티팀버럴</span><span lang="en">64 parts on 4 ports</span></h3>
+        <p><span lang="ko">파트 A01–D16이 포트 A–D에 16개씩 놓입니다. 파트마다 수신 채널을 따로 정할 수 있어 같은 채널에 여러 파트를 레이어할 수도 있습니다. SMF의 FF 21(MIDI Port) 이벤트로 포트가 지정된 시퀀스도 읽습니다.</span><span lang="en">Parts A01–D16 sit sixteen to a port on ports A–D. Each part has its own receive channel, so several parts can be layered on one channel. Sequences that assign ports with the SMF FF 21 (MIDI Port) event are read as written.</span></p>
+        <div class="params"><span>A01–D16</span><span>RX PORT A–D</span><span>FF 21 MIDI Port</span></div>
+      </div>
+      <div class="trait">
+        <h3><span lang="ko">실기와 같은 부팅과 GS 리셋</span><span lang="en">Hardware-style boot and GS reset</span></h3>
+        <p><span lang="ko">POWER를 켜면 부팅 화면이 지나간 뒤 GS 리셋이 걸립니다. 패널 조작은 모두 실제 GS SysEx로 바뀌어 엔진에 들어가므로, 외부 시퀀서가 보낸 메시지와 똑같이 처리됩니다.</span><span lang="en">Switch on POWER and a boot screen runs, ending in a GS reset. Every panel action is turned into real GS SysEx before it reaches the engine, so it is handled exactly like a message from an external sequencer.</span></p>
+        <div class="params"><span>GS RESET</span><span>GM1 / GM2 ON</span><span>DT1 checksum</span></div>
+      </div>
+      <div class="trait">
+        <h3><span lang="ko">앰버 LCD와 SC 디스플레이 SysEx</span><span lang="en">Amber LCD and SC display SysEx</span></h3>
+        <p><span lang="ko">LCD에 파트 정보와 16채널 레벨 미터가 뜨고, SC 디스플레이 SysEx로 보낸 32자 텍스트와 16×16 도트 이미지도 그대로 표시합니다. 백라이트 색은 네 가지 중에서 고릅니다.</span><span lang="en">The LCD shows part data and a 16-channel level meter, and displays the 32-character text and 16×16 dot images sent with SC display SysEx. Pick one of four backlight colours.</span></p>
+        <div class="params"><span>45H 10 00 00 TEXT</span><span>10 01 00 DOT</span><span>AMBER · ICE · GREEN · WHITE</span></div>
+      </div>
+      <div class="trait">
+        <h3><span lang="ko">GS 이펙트와 인서션 EFX</span><span lang="en">GS effects and insertion EFX</span></h3>
+        <p><span lang="ko">리버브·코러스·딜레이·2밴드 EQ에 인서션 EFX 48종까지, GS 주소 맵 그대로 SysEx로 바꿀 수 있습니다. EFX 버튼으로 선택 파트를 인서션에 할당합니다.</span><span lang="en">Reverb, chorus, delay, a 2-band EQ and 48 insertion effects, all addressable with SysEx at their GS addresses. The EFX button assigns the selected part to the insertion effect.</span></p>
+        <div class="params"><span>REVERB 8</span><span>CHORUS 8</span><span>DELAY 10</span><span>EQ 2-band</span><span>EFX 48</span></div>
+      </div>
+    </div>
+
+    <h3 style="margin-top:32px;position:relative;z-index:1"><span lang="ko">SC-8850처럼 쓰는 요령</span><span lang="en">Tips for using it like an SC-8850</span></h3>
+    <ul class="tips">
+      <li><span lang="ko"><b>GS/GM 사운드폰트를 넣으세요.</b> 내장 GM 뱅크는 바로 소리를 내기 위한 기본 음색입니다. <code>.sf2</code>를 패널에 끌어다 놓거나 <b>SF2</b> 버튼으로 불러오면 경로가 DAW 프로젝트에 저장됩니다.</span><span lang="en"><b>Load a GS / GM SoundFont.</b> The built-in GM bank is there so you hear something straight away. Drop a <code>.sf2</code> on the panel or use the <b>SF2</b> button; the path is saved with your DAW project.</span></li>
+      <li><span lang="ko"><b>예전 MIDI 파일은 패널에 끌어다 놓으세요.</b> <code>.mid</code>를 놓고 <b>PLAY</b>를 누르면 내장 SMF 플레이어가 재생합니다. 포트 A–D를 쓰는 64파트 시퀀스도 그대로 나옵니다.</span><span lang="en"><b>Drop old MIDI files on the panel.</b> Drop a <code>.mid</code> and press <b>PLAY</b> to hear it on the built-in SMF player — 64-part sequences on ports A–D included.</span></li>
+      <li><span lang="ko"><b>DAW 입력 포트는 SYSTEM에서 고르세요.</b> 호스트에서 들어오는 MIDI는 <i>MENU › SYSTEM › RX PORT</i>로 지정한 포트로 들어갑니다. 여러 인스턴스를 띄워 포트를 나눠 쓸 수도 있습니다.</span><span lang="en"><b>Choose the DAW input port under SYSTEM.</b> MIDI from the host goes to the port set in <i>MENU › SYSTEM › RX PORT</i>; you can also run several instances on different ports.</span></li>
+      <li><span lang="ko"><b>없는 배리에이션은 캐피털 톤으로 대체됩니다.</b> 사운드폰트에 해당 Bank MSB가 없으면 GS 규칙대로 서브 캐피털 → 0번 뱅크 순으로 찾아 내며, LCD에 <code>*CAPITAL</code>이 표시됩니다.</span><span lang="en"><b>Missing variations fall back to the capital tone.</b> If the SoundFont lacks a Bank MSB variation, GS rules apply (sub-capital, then bank 0) and the LCD shows <code>*CAPITAL</code>.</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= FEATURES ================= -->
+<section id="features">
+  <h2><span lang="ko">주요 기능</span><span lang="en">Features</span></h2>
+  <p class="sub"><span lang="ko">하드웨어 음원 모듈처럼 쓰면서, 소리는 현대적인 엔진으로 깨끗하게 냅니다.</span><span lang="en">Use it like a hardware module; hear it through a modern, clean engine.</span></p>
+  <div class="grid">
+    <div class="card"><span class="ico">GS / GM / GM2</span>
+      <h3><span lang="ko">실기와 같은 MIDI 구현</span><span lang="en">The hardware's MIDI implementation</span></h3>
+      <p><span lang="ko">GS SysEx(체크섬 검증), GS NRPN, GM2 사운드 컨트롤러와 RPN, 유니버설 SysEx까지 처리합니다.</span><span lang="en">GS SysEx with checksum checking, GS NRPN, GM2 sound controllers and RPN, and universal SysEx.</span></p></div>
+    <div class="card"><span class="ico">SOUNDFONT 2</span>
+      <h3><span lang="ko">원하는 사운드폰트로</span><span lang="en">Bring your own SoundFont</span></h3>
+      <p><span lang="ko">SF2 2.04 모듈레이터(디폴트·인스트루먼트·프리셋)와 24비트(sm24) 샘플을 지원합니다. 드럼 세트는 bank 128을 씁니다.</span><span lang="en">SF2 2.04 modulators (default, instrument and preset) and 24-bit (sm24) samples. Drum sets use bank 128.</span></p></div>
+    <div class="card"><span class="ico">HI-FI ENGINE</span>
+      <h3><span lang="ko">앨리어싱 없는 재생</span><span lang="en">Alias-free playback</span></h3>
+      <p><span lang="ko">24탭 Kaiser windowed-sinc 보간, 샘플 단위 게인 램프, ZDF 필터, 룩어헤드 리미터로 16비트 소스의 한계(약 90 dB)까지 재생합니다.</span><span lang="en">24-tap Kaiser windowed-sinc interpolation, per-sample gain ramps, a ZDF filter and a look-ahead limiter take playback to the limit of 16-bit source (about 90 dB).</span></p></div>
+    <div class="card"><span class="ico">256 VOICES</span>
+      <h3><span lang="ko">넉넉한 동시 발음</span><span lang="en">Plenty of polyphony</span></h3>
+      <p><span lang="ko">256보이스에 페이드아웃 전용 64보이스를 더해, 보이스를 빼앗을 때도 2.5 ms 페이드로 끊김 없이 넘어갑니다.</span><span lang="en">256 voices plus 64 for fade-outs, with 2.5 ms fades when voices are stolen so nothing clicks.</span></p></div>
+    <div class="card"><span class="ico">SMF PLAYER</span>
+      <h3><span lang="ko">내장 MIDI 파일 플레이어</span><span lang="en">Built-in MIDI file player</span></h3>
+      <p><span lang="ko"><code>.mid</code>를 끌어다 놓고 PLAY. DAW 없이 Standalone 앱만으로 예전 MIDI 음악을 들을 수 있습니다.</span><span lang="en">Drop a <code>.mid</code> and press PLAY — listen to old MIDI music with just the Standalone app.</span></p></div>
+    <div class="card"><span class="ico">CROSS-PLATFORM</span>
+      <h3>macOS · Windows</h3>
+      <p><span lang="ko">macOS는 Apple Silicon · Intel · Universal(VST3/AU/Standalone), Windows는 x64 · ARM64(VST3/Standalone)를 지원합니다.</span><span lang="en">macOS on Apple Silicon, Intel or Universal (VST3 / AU / Standalone); Windows on x64 or ARM64 (VST3 / Standalone).</span></p></div>
+  </div>
+  <div class="formats"><span>VST3</span><span>AU</span><span>Standalone</span><span>arm64 + x86_64</span><span>Windows x64 / ARM64</span></div>
+
+  <h3 id="quality" style="margin-top:40px"><span lang="ko">음질 측정</span><span lang="en">Measured quality</span></h3>
+  <p style="color:var(--body);margin:0 0 14px"><span lang="ko">같은 SoundFont 샘플을 Tablarion(RSE-VST)의 엔진과 SoundCompas로 재생해 신호 대 잡음+앨리어싱 비를 쟀습니다(44.1 kHz 소스 → 48 kHz 출력). 고음과 피치를 올린 음에서 차이가 큽니다.</span><span lang="en">The same SoundFont samples played through the Tablarion (RSE-VST) engine and SoundCompas, measured as signal to noise-plus-aliasing (44.1 kHz source → 48 kHz output). The gap is widest on high notes and pitched-up notes.</span></p>
+  <div class="table-wrap"><table>
+    <tr><th><span lang="ko">소스 / 재생 음</span><span lang="en">Source / note</span></th><th style="text-align:right">Tablarion (cubic Hermite)</th><th style="text-align:right">SoundCompas</th><th style="text-align:right"><span lang="ko">차이</span><span lang="en">Gain</span></th></tr>
+    <tr><td>1 kHz</td><td class="num">88.2 dB</td><td class="num">91.0 dB</td><td class="num good">+2.8 dB</td></tr>
+    <tr><td>5 kHz</td><td class="num">46.5 dB</td><td class="num">89.2 dB</td><td class="num good">+42.7 dB</td></tr>
+    <tr><td>8 kHz</td><td class="num">33.1 dB</td><td class="num">90.6 dB</td><td class="num good">+57.5 dB</td></tr>
+    <tr><td>12 kHz</td><td class="num">20.9 dB</td><td class="num">89.1 dB</td><td class="num good">+68.2 dB</td></tr>
+    <tr><td><span lang="ko">8 kHz, +7 반음</span><span lang="en">8 kHz, +7 st</span></td><td class="num">33.1 dB</td><td class="num">90.3 dB</td><td class="num good">+57.2 dB</td></tr>
+    <tr><td><span lang="ko">3 kHz, +19 반음</span><span lang="en">3 kHz, +19 st</span></td><td class="num">60.5 dB</td><td class="num">89.1 dB</td><td class="num good">+28.6 dB</td></tr>
+    <tr><td><span lang="ko">6 kHz, +12 반음</span><span lang="en">6 kHz, +12 st</span></td><td class="num">41.4 dB</td><td class="num">91.5 dB</td><td class="num good">+50.1 dB</td></tr>
+  </table></div>
+  <p style="color:var(--silk-dim);font-size:14px"><span lang="ko">SoundCompas 쪽 약 90 dB는 16비트 소스 샘플 자체의 양자화 한계입니다.</span><span lang="en">The ~90 dB on the SoundCompas side is the quantisation limit of the 16-bit source samples themselves.</span></p>
+</section>
+
+<!-- ================= INSTALL ================= -->
+<section id="install">
+  <h2><span lang="ko">설치</span><span lang="en">Installation</span></h2>
+  <p class="sub"><span lang="ko">macOS 12 Monterey 이상 또는 Windows 10 / 11이 필요합니다. <a data-link="releases" href="#">Releases 페이지</a>에서 내 컴퓨터에 맞는 파일을 받으세요.</span><span lang="en">Requires macOS 12 Monterey or later, or Windows 10 / 11. Get the file for your computer from the <a data-link="releases" href="#">Releases page</a>.</span></p>
+  <div class="table-wrap" style="margin-bottom:22px"><table>
+    <tr><th><span lang="ko">파일</span><span lang="en">File</span></th><th><span lang="ko">대상</span><span lang="en">For</span></th></tr>
+    <tr><td><code>SoundCompas-macOS-Universal.zip</code></td><td><span lang="ko">모든 Mac (Apple Silicon + Intel). 잘 모르겠으면 이것을 받으세요</span><span lang="en">Any Mac (Apple Silicon + Intel). Pick this if unsure</span></td></tr>
+    <tr><td><code>SoundCompas-macOS-AppleSilicon.zip</code></td><td><span lang="ko">M1–M4 Mac 전용</span><span lang="en">M1–M4 Macs only</span></td></tr>
+    <tr><td><code>SoundCompas-macOS-Intel.zip</code></td><td><span lang="ko">Intel Mac 전용</span><span lang="en">Intel Macs only</span></td></tr>
+    <tr><td><span lang="ko">Windows x64 설치 프로그램</span><span lang="en">Windows x64 installer</span></td><td><span lang="ko">일반적인 Intel / AMD PC</span><span lang="en">Typical Intel / AMD PCs</span></td></tr>
+    <tr><td><span lang="ko">Windows ARM64 설치 프로그램</span><span lang="en">Windows ARM64 installer</span></td><td><span lang="ko">Snapdragon 등 ARM PC</span><span lang="en">ARM PCs such as Snapdragon</span></td></tr>
+  </table></div>
+
+  <h3 style="margin:28px 0 12px">macOS</h3>
+  <ol class="steps">
+    <li>
+      <h3><span lang="ko">플러그인 복사</span><span lang="en">Copy the plug-ins</span></h3>
+      <p><span lang="ko">zip을 풀고 쓰는 DAW에 맞는 파일만 복사해도 됩니다. Finder에서 <kbd>⌘⇧G</kbd>로 폴더를 열 수 있습니다.</span><span lang="en">Unzip and copy only the formats your DAW uses. In Finder, press <kbd>⌘⇧G</kbd> to open a folder by path.</span></p>
+      <div class="table-wrap" style="margin-top:12px"><table>
+        <tr><th><span lang="ko">파일</span><span lang="en">File</span></th><th><span lang="ko">복사할 위치</span><span lang="en">Copy to</span></th></tr>
+        <tr><td><code>SoundCompas.vst3</code></td><td><code>~/Library/Audio/Plug-Ins/VST3</code></td></tr>
+        <tr><td><code>SoundCompas.component</code></td><td><code>~/Library/Audio/Plug-Ins/Components</code> (Logic, GarageBand)</td></tr>
+        <tr><td><code>SoundCompas.app</code></td><td><code>/Applications</code> <span lang="ko">(DAW 없이 단독 실행)</span><span lang="en">(runs without a DAW)</span></td></tr>
+      </table></div>
+    </li>
+    <li>
+      <h3><span lang="ko">macOS 보안 경고 해제</span><span lang="en">Clear the macOS quarantine flag</span></h3>
+      <p><span lang="ko">공증(notarize)되지 않은 개인 배포판이라 macOS가 "손상되었거나 확인할 수 없는 개발자" 경고를 띄울 수 있습니다. 터미널에서 아래 명령으로 해제하세요.</span><span lang="en">This is an un-notarised personal release, so macOS may report it as damaged or from an unidentified developer. Clear the flag in Terminal:</span></p>
+<pre><code>xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins/VST3/SoundCompas.vst3
+xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins/Components/SoundCompas.component
+xattr -dr com.apple.quarantine /Applications/SoundCompas.app</code></pre>
+    </li>
+    <li>
+      <h3><span lang="ko">DAW에서 다시 스캔</span><span lang="en">Rescan in your DAW</span></h3>
+      <p><span lang="ko">DAW를 재시작하거나 플러그인을 다시 스캔한 뒤 악기 트랙에 <b>SoundCompas</b>를 올립니다. Logic Pro에서는 <i>Instrument › AU Instruments › SoundCompas Audio › SoundCompas</i>에 있습니다.</span><span lang="en">Restart or rescan, then insert <b>SoundCompas</b> on an instrument track. In Logic Pro it's under <i>Instrument › AU Instruments › SoundCompas Audio › SoundCompas</i>.</span></p>
+    </li>
+  </ol>
+
+  <h3 style="margin:28px 0 12px">Windows</h3>
+  <ol class="steps">
+    <li>
+      <h3><span lang="ko">설치 프로그램 실행</span><span lang="en">Run the installer</span></h3>
+      <p><span lang="ko">PC에 맞는 설치 프로그램(x64 또는 ARM64)을 실행합니다. VST3는 <code>C:\Program Files\Common Files\VST3\</code>에, Standalone <code>SoundCompas.exe</code>는 프로그램 폴더에 설치됩니다. VC++ 재배포 패키지는 필요 없습니다.</span><span lang="en">Run the installer for your PC (x64 or ARM64). The VST3 goes to <code>C:\Program Files\Common Files\VST3\</code> and the Standalone <code>SoundCompas.exe</code> to Program Files. No VC++ redistributable is needed.</span></p>
+    </li>
+    <li>
+      <h3><span lang="ko">DAW에서 다시 스캔</span><span lang="en">Rescan in your DAW</span></h3>
+      <p><span lang="ko">SmartScreen이 경고하면 <i>추가 정보 › 실행</i>을 누르세요. 설치 후 DAW에서 플러그인을 다시 스캔하고 악기 트랙에 SoundCompas를 올립니다.</span><span lang="en">If SmartScreen warns you, choose <i>More info › Run anyway</i>. Then rescan plug-ins in your DAW and insert SoundCompas on an instrument track.</span></p>
+    </li>
+  </ol>
+</section>
+
+<!-- ================= USAGE ================= -->
+<section id="usage">
+  <h2><span lang="ko">사용법</span><span lang="en">Usage</span></h2>
+  <p class="sub"><span lang="ko">SC-8850을 써 본 사람이라면 설명 없이도 손이 가도록 버튼 배치와 동작을 맞췄습니다. 눌러 둔 파라미터는 VALUE 다이얼(드래그 또는 휠)로도 조절합니다.</span><span lang="en">Buttons are laid out and behave so SC-8850 users can find their way without a manual. The parameter you last pressed can also be turned with the VALUE dial (drag or scroll).</span></p>
+  <div class="table-wrap"><table>
+    <tr><th><span lang="ko">컨트롤</span><span lang="en">Control</span></th><th><span lang="ko">동작</span><span lang="en">What it does</span></th></tr>
+    <tr><td><code>POWER</code></td><td><span lang="ko">전원. 켜면 부팅 화면 후 GS 리셋(실기와 같음)</span><span lang="en">Power. Boot screen, then a GS reset (as on the hardware)</span></td></tr>
+    <tr><td><code>VOLUME</code></td><td><span lang="ko">아날로그 출력 레벨(DAW 자동화 가능, 8 = 0 dB)</span><span lang="en">Analogue output level (automatable; 8 = 0 dB)</span></td></tr>
+    <tr><td><code>MIDI IN A–D · SYS</code></td><td><span lang="ko">포트별 MIDI 수신, SysEx 디스플레이 메시지 표시 LED</span><span lang="en">MIDI activity per port; LED for SysEx display messages</span></td></tr>
+    <tr><td><code>PART ◀ ▶</code></td><td><span lang="ko">파트 A01–D16 선택(메뉴 페이지에서는 항목 이동)</span><span lang="en">Select part A01–D16 (moves between items on menu pages)</span></td></tr>
+    <tr><td><code>INSTRUMENT ◀ ▶</code></td><td><span lang="ko">프로그램 변경(드럼 파트는 드럼 세트). 메뉴 페이지에서는 값 변경</span><span lang="en">Program change (drum set on drum parts); changes values on menu pages</span></td></tr>
+    <tr><td><code>LEVEL · PAN · REVERB · CHORUS</code><br><code>DELAY · KEY SHIFT · MIDI CH · VARIATION</code></td><td><span lang="ko">선택 파트의 파라미터</span><span lang="en">Parameters of the selected part</span></td></tr>
+    <tr><td><code>ALL</code></td><td><span lang="ko">켜면 LEVEL·PAN·KEY SHIFT가 마스터 값, REVERB·CHORUS·DELAY가 이펙트 리턴 레벨을 조절</span><span lang="en">When on, LEVEL / PAN / KEY SHIFT set master values and REVERB / CHORUS / DELAY set effect return levels</span></td></tr>
+    <tr><td><code>MUTE</code></td><td><span lang="ko">파트 뮤트(ALL과 함께 누르면 전체 뮤트/해제)</span><span lang="en">Mute the part (with ALL: mute / unmute everything)</span></td></tr>
+    <tr><td><code>EFX</code></td><td><span lang="ko">선택 파트를 인서션 EFX에 할당/해제</span><span lang="en">Assign the selected part to the insertion EFX, or release it</span></td></tr>
+    <tr><td><code>MENU · EXIT</code></td><td><span lang="ko">REVERB → CHORUS → DELAY → EQ → EFX → SYSTEM 페이지 / PLAY 화면으로</span><span lang="en">REVERB → CHORUS → DELAY → EQ → EFX → SYSTEM pages / back to PLAY</span></td></tr>
+    <tr><td><code>LIGHT</code></td><td><span lang="ko">LCD 백라이트 색(앰버 / 아이스 블루 / 그린 / 화이트)</span><span lang="en">LCD backlight (amber / ice blue / green / white)</span></td></tr>
+    <tr><td><code>SF2 · OPEN · PLAY</code></td><td><span lang="ko">뱅크 로드, MIDI 파일 열기, 내장 SMF 플레이어 재생/정지</span><span lang="en">Load a bank, open a MIDI file, play / stop the built-in SMF player</span></td></tr>
+    <tr><td><code>PREVIEW · PANIC</code></td><td><span lang="ko">선택 파트 미리 듣기(누르는 동안), 모든 소리 끄기</span><span lang="en">Audition the selected part (while held); silence everything</span></td></tr>
+  </table></div>
+
+  <h3 style="margin-top:36px"><span lang="ko">사운드 뱅크</span><span lang="en">Sound banks</span></h3>
+  <p style="color:var(--body);margin:0 0 12px"><span lang="ko">시작할 때 아래 순서로 찾아 첫 번째 <code>.sf2</code>를 로드합니다.</span><span lang="en">At start-up SoundCompas loads the first <code>.sf2</code> it finds, in this order:</span></p>
+  <div class="table-wrap"><table>
+    <tr><th>#</th><th><span lang="ko">위치</span><span lang="en">Location</span></th></tr>
+    <tr><td>1</td><td><code>~/Library/Application Support/SoundCompas/SoundFonts/</code> · Windows <code>%APPDATA%\SoundCompas\SoundFonts\</code></td></tr>
+    <tr><td>2</td><td><code>~/Library/Application Support/Tablarion/SoundFonts/</code> — <span lang="ko">Tablarion(RSE-VST)의 GM 뱅크가 있으면 자동으로 사용</span><span lang="en">uses the Tablarion (RSE-VST) GM bank if it's installed</span></td></tr>
+    <tr><td>3</td><td><span lang="ko">내장 GM 뱅크(코드로 합성한 기본 음색)</span><span lang="en">Built-in GM bank (default sounds synthesised in code)</span></td></tr>
+  </table></div>
+  <div class="note"><span lang="ko">패널의 <b>SF2</b> 버튼이나 드래그 앤 드롭으로 언제든 뱅크를 바꿀 수 있고, 경로는 DAW 프로젝트에 저장됩니다. GS 배리에이션(Bank MSB)과 드럼 세트(bank 128)는 SoundFont 프리셋 번호를 그대로 씁니다.</span><span lang="en">Switch banks at any time with the <b>SF2</b> button or drag and drop; the path is saved in your DAW project. GS variations (Bank MSB) and drum sets (bank 128) map straight to SoundFont preset numbers.</span></div>
+</section>
+
+<!-- ================= MIDI ================= -->
+<section id="midi">
+  <h2><span lang="ko">MIDI 구현</span><span lang="en">MIDI implementation</span></h2>
+  <p class="sub"><span lang="ko">SC-8850용으로 만든 데이터가 그대로 동작하도록 GS 주소 맵을 폭넓게 구현했습니다.</span><span lang="en">The GS address map is implemented widely so data made for the SC-8850 works as written.</span></p>
+  <div class="table-wrap"><table>
+    <tr><th><span lang="ko">분류</span><span lang="en">Area</span></th><th><span lang="ko">내용</span><span lang="en">Coverage</span></th></tr>
+    <tr><td><span lang="ko">파트 / 포트</span><span lang="en">Parts / ports</span></td><td><span lang="ko">64파트(A01–D16), 파트별 수신 채널. 호스트 입력은 SYSTEM › RX PORT로 지정한 포트로</span><span lang="en">64 parts (A01–D16), per-part receive channel. Host input goes to the port set in SYSTEM › RX PORT</span></td></tr>
+    <tr><td><span lang="ko">채널 메시지</span><span lang="en">Channel messages</span></td><td>Note, Poly / Channel Pressure, Pitch Bend, Program Change, Bank Select MSB / LSB</td></tr>
+    <tr><td>CC</td><td><span lang="ko">1, 5, 6/38, 7, 10, 11, 64, 65, 66, 67, 71–78(GM2 사운드 컨트롤), 84, 91, 93, 94, 98–101, 120–127</span><span lang="en">1, 5, 6/38, 7, 10, 11, 64, 65, 66, 67, 71–78 (GM2 sound controllers), 84, 91, 93, 94, 98–101, 120–127</span></td></tr>
+    <tr><td>RPN</td><td><span lang="ko">0 벤드 레인지, 1 파인 튠, 2 코스 튠, 5 모듈레이션 깊이(GM2)</span><span lang="en">0 bend range, 1 fine tune, 2 coarse tune, 5 modulation depth (GM2)</span></td></tr>
+    <tr><td>NRPN (GS)</td><td><span lang="ko">비브라토 레이트/깊이/딜레이, TVF 컷오프/레조넌스, 엔벨로프 어택/디케이/릴리스, 드럼 악기별 피치/레벨/팬/리버브/코러스/딜레이</span><span lang="en">Vibrato rate / depth / delay, TVF cutoff / resonance, envelope attack / decay / release, per-drum pitch / level / pan / reverb / chorus / delay</span></td></tr>
+    <tr><td><span lang="ko">유니버설 SysEx</span><span lang="en">Universal SysEx</span></td><td><span lang="ko">GM1 On, GM2 On, GM Off, 마스터 볼륨/밸런스/파인·코스 튜닝, GM2 글로벌 파라미터(리버브·코러스)</span><span lang="en">GM1 On, GM2 On, GM Off, master volume / balance / fine and coarse tuning, GM2 global parameters (reverb, chorus)</span></td></tr>
+    <tr><td><span lang="ko">GS SysEx (DT1)</span><span lang="en">GS SysEx (DT1)</span></td><td><span lang="ko">GS 리셋, 마스터 튠/볼륨/키 시프트/팬, 리버브 40 01 30–37, 코러스 38–40, 딜레이 50–5A, EQ 40 02 xx, 인서션 EFX 40 03 xx, 파트 40 1x 00–4B, 컨트롤러 목적지 40 2x, 톤 맵·EQ/EFX 스위치 40 4x, 드럼 맵 41 mp rr. 포트 B는 50 xx xx, 포트 C/D는 디바이스 ID 11H</span><span lang="en">GS reset, master tune / volume / key shift / pan, reverb 40 01 30–37, chorus 38–40, delay 50–5A, EQ 40 02 xx, insertion EFX 40 03 xx, part 40 1x 00–4B, controller destinations 40 2x, tone map and EQ / EFX switches 40 4x, drum map 41 mp rr. Port B at 50 xx xx; ports C / D via device ID 11H</span></td></tr>
+    <tr><td><span lang="ko">SC 디스플레이</span><span lang="en">SC display</span></td><td><span lang="ko">45H 10 00 00 텍스트(32자), 10 01 00 16×16 도트 이미지</span><span lang="en">45H 10 00 00 text (32 characters), 10 01 00 16×16 dot image</span></td></tr>
+    <tr><td><span lang="ko">이펙트</span><span lang="en">Effects</span></td><td><span lang="ko">리버브 8종, 코러스 8종, 딜레이 10종, 2밴드 EQ, 인서션 EFX 48종(EQ, Enhancer, Humanizer, OD/DS, Phaser, Auto Wah, Rotary, Flanger, Tremolo, Auto Pan, Comp/Limiter, Pitch Shifter, 3D, Lo-Fi, 직렬 조합 등)</span><span lang="en">8 reverbs, 8 choruses, 10 delays, 2-band EQ, 48 insertion effects (EQ, Enhancer, Humanizer, OD/DS, Phaser, Auto Wah, Rotary, Flanger, Tremolo, Auto Pan, Comp/Limiter, Pitch Shifter, 3D, Lo-Fi, serial combinations and more)</span></td></tr>
+  </table></div>
+</section>
+
+<!-- ================= BUILD ================= -->
+<section id="build">
+  <h2><span lang="ko">소스에서 빌드</span><span lang="en">Build from source</span></h2>
+  <p class="sub"><span lang="ko">전체 소스 코드는 <a data-link="source" href="#">SoundCompas-Dev</a> 저장소에 공개되어 있습니다. CMake 3.22 이상이 필요하며, JUCE 8.0.9는 <code>setup.sh</code>가 내려받습니다.</span><span lang="en">The complete source code is public in the <a data-link="source" href="#">SoundCompas-Dev</a> repository. You need CMake 3.22+; <code>setup.sh</code> fetches JUCE 8.0.9.</span></p>
+  <div class="two">
+    <div>
+      <h3>macOS (Xcode)</h3>
+<pre><code><span class="c"># once</span>
+brew install cmake
+
+git clone <span data-text="clone">https://github.com/jayusop/SoundCompas-Dev.git</span>
+cd <span data-text="repo-name">SoundCompas-Dev</span>
+./setup.sh                 <span class="c"># JUCE + build/SoundCompas.xcodeproj</span>
+open build/SoundCompas.xcodeproj
+
+<span class="c"># or from the command line</span>
+./build.sh universal       <span class="c"># applesilicon | intel | all | dist</span></code></pre>
+    </div>
+    <div>
+      <h3>Windows (Visual Studio 2022)</h3>
+<pre><code><span class="c"># needs VS 2022 (Desktop C++), CMake 3.22+, Git</span>
+build-windows.bat          <span class="c"># x64   → dist\Windows-x64\</span>
+build-windows.bat arm64    <span class="c"># ARM64 → dist\Windows-ARM64\</span>
+build-windows.bat all      <span class="c"># both</span>
+
+<span class="c"># installer (Inno Setup 6)</span>
+iscc Installer\Windows\SoundCompas.iss</code></pre>
+    </div>
+  </div>
+  <p style="color:var(--body)"><span lang="ko">Xcode에서는 스킴 메뉴의 <b>Apple Silicon</b> · <b>Intel</b> · <b>Universal</b> 중에서 CPU를 고르고, 결과물은 <code>build/SoundCompas_artefacts/&lt;구성&gt;/</code>에 생깁니다. 플러그인은 이 Mac에서 실행할 수 있는 CPU일 때만 <code>~/Library/Audio/Plug-Ins</code>에 자동 복사되며, <code>-DSOUNDCOMPAS_INSTALL_PLUGINS=OFF</code>로 끌 수 있습니다. Windows PC가 없어도 저장소에 푸시하면 GitHub Actions가 macOS 3종과 Windows x64/ARM64(설치 프로그램 포함)를 빌드해 Artifacts로 올립니다.</span><span lang="en">In Xcode, pick the CPU from the scheme menu — <b>Apple Silicon</b>, <b>Intel</b> or <b>Universal</b>; bundles land in <code>build/SoundCompas_artefacts/&lt;config&gt;/</code>. Plug-ins are copied to <code>~/Library/Audio/Plug-Ins</code> only when they can run on this Mac; turn that off with <code>-DSOUNDCOMPAS_INSTALL_PLUGINS=OFF</code>. No Windows PC? Push to the repository and GitHub Actions builds all three macOS variants plus Windows x64 / ARM64 (with installers) as Artifacts.</span></p>
+  <h3 style="margin-top:28px"><span lang="ko">개발자 도구</span><span lang="en">Developer tools</span></h3>
+<pre><code>cmake -S . -B build-cli -DSOUNDCOMPAS_BUILD_TOOLS=ON -DSOUNDCOMPAS_INSTALL_PLUGINS=OFF -DCMAKE_BUILD_TYPE=Release
+cmake --build build-cli -j
+build-cli/EngineTest_artefacts/Release/EngineTest [bank.sf2]         <span class="c"># quality, GS/GM2 checks, render speed</span>
+build-cli/RenderMidi_artefacts/Release/RenderMidi in.mid out.wav     <span class="c"># render a MIDI file to WAV</span>
+build-cli/UISnapshot_artefacts/Release/UISnapshot out.png            <span class="c"># render the panel to an image</span></code></pre>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section id="faq">
+  <h2>FAQ</h2>
+  <p class="sub"></p>
+  <details><summary><span lang="ko">진짜 SC-8850 소리가 나나요?</span><span lang="en">Does it sound like a real SC-8850?</span></summary>
+    <div><span lang="ko">SoundCompas가 따르는 것은 SC-8850의 <b>MIDI 구현과 사용 방식</b>입니다. Roland의 ROM이나 샘플은 들어 있지 않으며, 음색은 불러온 SoundFont가 결정합니다. GS 음색 배치를 따르는 사운드폰트를 쓰면 SC-8850용 데이터가 의도한 악기 구성대로 재생됩니다.</span><span lang="en">SoundCompas follows the SC-8850's <b>MIDI implementation and workflow</b>. It contains no Roland ROM or samples; the timbre comes from the SoundFont you load. With a SoundFont that follows the GS sound map, SC-8850 data plays with the instruments it was written for.</span></div></details>
+  <details><summary><span lang="ko">Roland 제품인가요?</span><span lang="en">Is this a Roland product?</span></summary>
+    <div><span lang="ko">아니요. SoundCompas는 Roland와 관계가 없는 독립 프로젝트이며, SC-8850은 모티프일 뿐입니다. 제품명·아이콘·패널에 Roland의 로고를 쓰지 않습니다.</span><span lang="en">No. SoundCompas is an independent project with no connection to Roland; the SC-8850 is only its motif. Roland's logos are not used in the name, icon or panel.</span></div></details>
+  <details><summary><span lang="ko">어떤 사운드폰트를 써야 하나요?</span><span lang="en">Which SoundFont should I use?</span></summary>
+    <div><span lang="ko">GS 또는 GM 음색 배치를 따르는 <code>.sf2</code>라면 무엇이든 됩니다. GS 배리에이션 음색까지 들어 있는 뱅크라면 Bank MSB로 고른 배리에이션이 그대로 나옵니다. Tablarion(RSE-VST)을 설치했다면 그 GM 뱅크를 자동으로 씁니다.</span><span lang="en">Any <code>.sf2</code> that follows the GS or GM sound map. Banks that include GS variation tones respond to Bank MSB as expected. If Tablarion (RSE-VST) is installed, its GM bank is picked up automatically.</span></div></details>
+  <details><summary><span lang="ko">"손상되었기 때문에 열 수 없습니다"라고 나와요.</span><span lang="en">macOS says the plug-in "is damaged and can't be opened".</span></summary>
+    <div><span lang="ko">다운로드한 파일에 붙은 격리(quarantine) 속성 때문입니다. <a href="#install">설치 2단계</a>의 <code>xattr</code> 명령을 실행한 뒤 DAW를 다시 시작하세요.</span><span lang="en">That's the quarantine flag on downloaded files. Run the <code>xattr</code> commands from <a href="#install">step 2</a> and restart your DAW.</span></div></details>
+  <details><summary><span lang="ko">DAW에서 플러그인이 보이지 않아요.</span><span lang="en">My DAW doesn't list the plug-in.</span></summary>
+    <div><span lang="ko">파일이 올바른 폴더에 있는지 확인하고 다시 스캔하세요. Logic·GarageBand는 AU(<code>.component</code>)만, Ableton Live·Cubase·Reaper·Bitwig·FL Studio 등은 VST3를 씁니다.</span><span lang="en">Check the files are in the right folders and rescan. Logic and GarageBand use AU (<code>.component</code>) only; Live, Cubase, Reaper, Bitwig, FL Studio and others load VST3.</span></div></details>
+  <details><summary><span lang="ko">64파트를 DAW에서 어떻게 쓰나요?</span><span lang="en">How do I use all 64 parts from a DAW?</span></summary>
+    <div><span lang="ko">한 인스턴스는 DAW에서 한 포트(16채널)를 받습니다. <i>MENU › SYSTEM › RX PORT</i>로 받을 포트를 정하고, 더 많은 파트가 필요하면 인스턴스를 여러 개 띄워 포트를 나누세요. 내장 SMF 플레이어로 재생할 때는 64파트를 모두 씁니다.</span><span lang="en">One instance receives one port (16 channels) from the host. Set it in <i>MENU › SYSTEM › RX PORT</i>, and run more instances on other ports if you need more parts. The built-in SMF player drives all 64 parts.</span></div></details>
+  <details><summary><span lang="ko">상업적으로 써도 되나요?</span><span lang="en">Can I use it commercially?</span></summary>
+    <div><span lang="ko">이 플러그인으로 만든 음악에는 제한이 없습니다(불러온 SoundFont의 라이선스는 따로 확인하세요). 플러그인 자체를 수정·재배포할 때는 AGPLv3 조건(소스 공개 등)을 따라야 합니다.</span><span lang="en">Music you make with it is yours (check the licence of any SoundFont you load). Modifying or redistributing the plug-in itself must follow the AGPLv3 (including publishing source).</span></div></details>
+</section>
+
+<!-- ================= LICENCE ================= -->
+<section id="license" class="legal">
+  <h2><span lang="ko">라이선스</span><span lang="en">Licence</span></h2>
+  <p class="sub"><span lang="ko">무료로 쓰고, 무료로 나눌 수 있습니다. 대신 소스는 항상 공개됩니다.</span><span lang="en">Free to use and free to share — with the source always open.</span></p>
+  <div class="grid">
+    <div class="card"><span class="ico">LICENCE</span>
+      <h3>AGPL-3.0-or-later</h3>
+      <p><span lang="ko">SoundCompas는 GNU Affero GPL v3 이상으로 배포됩니다. 비용·계약 없이 받아서 쓰고, 고치고, 나눌 수 있습니다.</span><span lang="en">SoundCompas is under the GNU Affero GPL v3 or later. Get it, use it, change it and share it with no fee and no contract.</span></p></div>
+    <div class="card"><span class="ico">YOUR MUSIC</span>
+      <h3><span lang="ko">만든 음악은 여러분의 것</span><span lang="en">Your music is yours</span></h3>
+      <p><span lang="ko">플러그인으로 연주·렌더링한 오디오에는 플러그인의 라이선스 의무가 없습니다. 사운드폰트를 쓴 경우 그 뱅크의 조건만 확인하세요.</span><span lang="en">Audio you play or render carries no licence obligations from the plug-in. If you used a SoundFont, just check that bank's terms.</span></p></div>
+    <div class="card"><span class="ico">SHARING</span>
+      <h3><span lang="ko">재배포·수정 조건</span><span lang="en">Redistributing or modifying</span></h3>
+      <p><span lang="ko">전체 소스는 SoundCompas-Dev 저장소에 공개되어 있습니다. 바이너리를 다시 배포하면 전체 소스와 라이선스 파일을 함께 제공해야 하고, 수정본은 AGPLv3를 유지하며 수정 사실을 밝혀야 합니다.</span><span lang="en">The full source is public in the SoundCompas-Dev repository. Redistributing binaries means providing the full source and licence files; modified versions stay under the AGPLv3 and must say they were modified.</span></p></div>
+  </div>
+  <p style="margin-top:24px"><span lang="ko">JUCE 8.0.9(AGPLv3)와 Steinberg VST3 SDK 3.7.12(GPLv3)의 오픈소스 라이선스를 택해 무료로 공개합니다. 나머지 구성 요소는 모두 허용형 라이선스입니다.</span><span lang="en">Distributed free under the open-source options of JUCE 8.0.9 (AGPLv3) and the Steinberg VST3 SDK 3.7.12 (GPLv3). Every other component uses a permissive licence.</span></p>
+  <p><a class="btn" href="licenses.html"><span lang="ko">라이선스 상세·전문 보기</span><span lang="en">Full licence details and texts</span></a>
+     &nbsp; <a href="THIRD_PARTY_NOTICES.txt">THIRD_PARTY_NOTICES.txt</a> · <a data-link="license" href="#">LICENSE</a> · <a data-link="source" href="#"><span lang="ko">소스 코드 (SoundCompas-Dev)</span><span lang="en">Source code (SoundCompas-Dev)</span></a></p>
+
+  <h3 style="margin-top:32px"><span lang="ko">소리·상표</span><span lang="en">Sounds and trademarks</span></h3>
+  <p style="font-size:14px"><span lang="ko">SoundCompas는 Roland Sound Canvas SC-8850을 모티프로 만든 독립 프로젝트이며 Roland Corporation과 관계가 없습니다. Roland의 펌웨어·ROM·샘플 데이터는 사용하지도 포함하지도 않으며, 내장 GM 뱅크는 원본 코드로 합성합니다.</span><span lang="en">SoundCompas is an independent project inspired by the Roland Sound Canvas SC-8850 and is not affiliated with Roland Corporation. No Roland firmware, ROM or sample data is used or included; the built-in GM bank is synthesised by original code.</span></p>
+  <p style="font-size:13px;color:var(--silk-dim)"><span lang="ko">Roland, Sound Canvas, SC-8850, SC-88, SC-55, GS는 Roland Corporation의 상표입니다. General MIDI와 GM2는 MIDI Association / AMEI의 규격입니다. VST는 Steinberg Media Technologies GmbH의 등록 상표, Audio Units와 macOS는 Apple Inc.의 상표, SoundFont는 Creative Technology Ltd.의 등록 상표, Windows는 Microsoft Corporation의 상표입니다. 이 이름들은 모티프와 호환성 설명에만 쓰이며, SoundCompas는 이들 회사와 제휴하거나 보증받지 않았습니다.</span><span lang="en">Roland, Sound Canvas, SC-8850, SC-88, SC-55 and GS are trademarks of Roland Corporation. General MIDI and GM2 are specifications of the MIDI Association / AMEI. VST is a registered trademark of Steinberg Media Technologies GmbH; Audio Units and macOS are trademarks of Apple Inc.; SoundFont is a registered trademark of Creative Technology Ltd.; Windows is a trademark of Microsoft Corporation. These names describe the motif and compatibility only; SoundCompas is not affiliated with or endorsed by these companies.</span></p>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 the SoundCompas contributors · AGPL-3.0-or-later</span>
+    <span><a data-link="source" href="#"><span lang="ko">소스 코드</span><span lang="en">Source</span></a> · <a data-link="releases" href="#">Releases</a> · <a href="licenses.html"><span lang="ko">라이선스</span><span lang="en">Licences</span></a> · <a data-link="issues" href="#"><span lang="ko">문제 신고</span><span lang="en">Report an issue</span></a></span>
+  </div>
+</footer>
+
+<script src="assets/config.js"></script>
+<script src="assets/script.js"></script>
+</body>
+</html>
