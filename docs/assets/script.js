@@ -78,7 +78,9 @@
         var mac = pick([/mac.*universal.*\.(zip|dmg|pkg)$/i, /mac.*\.(zip|dmg|pkg)$/i]);
         var win = pick([/win.*x64.*\.exe$/i, /\.exe$/i, /win.*x64.*\.zip$/i]);
         if (mac) document.querySelectorAll('[data-link="download"]').forEach(function (a) { a.href = mac.browser_download_url; });
-        if (win) document.querySelectorAll('[data-link="download-win"]').forEach(function (a) { a.href = win.browser_download_url; });
+        document.querySelectorAll('[data-link="download-win"]').forEach(function (a) {
+          if (win) { a.href = win.browser_download_url; a.hidden = false; } else { a.hidden = true; }
+        });
       })
       .catch(function () {});
   }

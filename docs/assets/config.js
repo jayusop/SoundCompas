@@ -6,5 +6,5 @@ window.SITE_CONFIG = {
   repo: "jayusop/SoundCompas",          // Releases, README and this site (docs/)
   sourceRepo: "jayusop/SoundCompas-Dev", // plug-in source code
   branch: "main",
-  fallbackVersion: "1.0.0"             // shown if the GitHub API can't be reached
+  fallbackVersion: "0.1.0"             // shown if the GitHub API can't be reached
 };

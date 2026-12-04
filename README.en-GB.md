@@ -29,7 +29,7 @@
 
 ---
 
-**SoundCompas** is a free virtual sound module inspired by the **Roland Sound Canvas SC-8850**. It follows the SC-8850's MIDI implementation — 64 parts, 4 ports, GS / GM / GM2, GS SysEx and NRPN — and brings its half-rack front panel, amber LCD and jog dial into your DAW. Sounds come from **SoundFont 2** banks; open it and the built-in GM bank is ready to play. 64-part MIDI files written for the SC-8850 play as intended.
+**SoundCompas** is a free virtual sound module inspired by the **Roland Sound Canvas SC-8850**. It follows the SC-8850's MIDI implementation — 64 parts, 4 ports, GS / GM / GM2, GS SysEx and NRPN — and brings its half-rack front panel, amber LCD and jog dial into your DAW. Sounds come from **SoundFont 2** banks, and **GeneralUser GS 2.0.3** — a GS-compatible bank built from recorded instruments — is included, so it plays the moment you open it. 64-part MIDI files written for the SC-8850 play as intended.
 
 > Requirements: macOS 12 or later (Apple Silicon / Intel) or Windows 10 / 11 (x64 / ARM64) · a DAW that hosts VST3 or AU, or the standalone app
 
@@ -57,6 +57,8 @@
 
 ### Windows
 
+> The current release (0.1.0) has macOS builds only. On Windows, follow [Source code and building](#source-code-and-building) below, or use the installer once a later release includes it.
+
 1. Download and run the installer for your PC (x64 or ARM64) from [Releases](https://github.com/jayusop/SoundCompas/releases/latest).
 2. The VST3 is installed to `C:\Program Files\Common Files\VST3\`. Rescan plug-ins in your DAW.
 
@@ -66,18 +68,22 @@
 |---|---|
 | Structure | 64 parts (A01–D16) on 4 ports (A–D), per-part receive channel, SMF FF 21 port assignment |
 | MIDI | GS SysEx (checksum verified), GS NRPN, GM2 sound controllers and RPN, universal SysEx, SC display SysEx (text and 16×16 dots) |
-| Sound | SoundFont 2 (SF2 2.04 modulators, 24-bit sm24), built-in GM bank, GS capital-tone fallback |
+| Sound | SoundFont 2 (SF2 2.04 modulators, 24-bit sm24), GeneralUser GS 2.0.3 default bank included, overlay banks (e.g. a dedicated piano), GS capital-tone fallback |
+| Realism | REALISM (OFF / LIGHT / NORMAL / RICH) — humanize, intonation drift, velocity-dependent tone, piano damper resonance (88 strings) |
 | Engine | 24-tap windowed-sinc interpolation, per-sample gain ramps, ZDF filter, 256 voices + 64 fade-out voices, look-ahead limiter |
 | Effects | 8 reverbs, 8 choruses, 10 delays, 2-band EQ, 48 insertion effects |
 | Panel | Amber LCD (4 backlight colours), part level meter, VALUE dial, built-in SMF player, `.sf2` / `.mid` drag and drop |
 
 ## Sound banks
 
-At start-up SoundCompas loads the first `.sf2` it finds, in this order. Switch banks any time with the **SF2** button or drag and drop; the path is saved in your DAW project.
+**GeneralUser GS 2.0.3** by S. Christian Collins ships inside the plug-in bundle as the default bank — a GS / SC-88-compatible bank made from recorded instruments, free to redistribute. At start-up SoundCompas loads the `.sf2` from the first folder below that has one; within a folder, GS banks come first. Switch banks any time with the **SF2** button or drag and drop; the path is saved in your DAW project.
 
 1. `~/Library/Application Support/SoundCompas/SoundFonts/` (Windows: `%APPDATA%\SoundCompas\SoundFonts\`)
-2. `~/Library/Application Support/Tablarion/SoundFonts/` (the Tablarion / RSE-VST GM bank)
-3. The built-in GM bank
+2. `Resources/SoundFonts/` inside the plug-in / app bundle (on Windows, `SoundFonts\` next to the `.exe`) — GeneralUser GS
+3. `~/Library/Application Support/Tablarion/SoundFonts/` (the Tablarion / RSE-VST GM bank)
+4. The built-in GM bank (synthesised waveforms)
+
+**Overlay banks**: any `.sf2` in `SoundFonts/Overlays/` is layered over the main bank and replaces only the tones with matching numbers. Add **Salamander Grand Piano** from [FreePats](https://freepats.zenvoid.org/) (Alexander Holm, CC-BY 3.0, about 1.27 GB, not bundled), for example, and only the piano changes. Level and dynamics are matched automatically; toggle it with SYSTEM ▸ OVERLAY.
 
 ## Source code and building
 
@@ -102,9 +108,9 @@ build-windows.bat arm64    :: ARM64
 
 **Free**, distributed under the **GNU AGPL v3 or later**.
 
-- Use it freely for personal and commercial work; music and audio you make with it are yours. (SoundFonts you load are covered by their own licences.)
+- Use it freely for personal and commercial work; music and audio you make with it are yours. The default GeneralUser GS bank is also free for commercial music. (SoundFonts you add yourself are covered by their own licences.)
 - If you modify or redistribute the plug-in itself, you must publish the complete source and keep the AGPLv3.
-- Uses JUCE 8.0.9 (AGPLv3) and the Steinberg VST3 SDK 3.7.12 (GPLv3) under their open-source licences.
+- Uses JUCE 8.0.9 (AGPLv3) and the Steinberg VST3 SDK 3.7.12 (GPLv3) under their open-source licences. The bundled GeneralUser GS 2.0.3 is under the GeneralUser GS License v2.0 (free use, modification and redistribution).
 
 Full text: [LICENSE](LICENSE) · [Korean summary](LICENSE.ko.md) · [Third-party licences](docs/THIRD_PARTY_NOTICES.txt)
 

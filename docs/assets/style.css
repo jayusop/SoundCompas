@@ -193,3 +193,4 @@ pre.lic { margin: 0 14px 14px; max-height: 420px; overflow: auto; white-space: p
 td.num { text-align: right; font-family: var(--mono); white-space: nowrap; }
 td.good { color: var(--gold); font-weight: 600; }
 @media (max-width: 860px) { .motif { grid-template-columns: 1fr; } }
+.btn[hidden] { display: none; }

@@ -67,8 +67,10 @@
 
   <h3 style="margin-top:36px"><span lang="ko">소리와 콘텐츠</span><span lang="en">Sounds and content</span></h3>
   <div class="table-wrap"><table>
-    <tr><td><span lang="ko">내장 GM 뱅크</span><span lang="en">Built-in GM bank</span></td><td><span lang="ko">처음 실행할 때 쓰는 기본 GM 음색은 시작할 때 원본 코드로 합성됩니다. 플러그인에는 제3자 샘플·사운드 뱅크가 들어 있지 않으므로 별도 음원 라이선스가 없습니다.</span><span lang="en">The default GM sounds used on first launch are synthesised at start-up by original code. The plug-in contains no third-party samples or sound banks, so there is no separate sound licence.</span></td></tr>
-    <tr><td><span lang="ko">불러온 SoundFont</span><span lang="en">SoundFonts you load</span></td><td><span lang="ko">사용자가 불러오는 <code>.sf2</code> 뱅크는 각 뱅크의 라이선스를 따릅니다. 배포·상업 사용 조건은 뱅크 제작자의 안내를 확인하세요.</span><span lang="en">Any <code>.sf2</code> bank you load is covered by its own licence; check its author's terms for redistribution and commercial use.</span></td></tr>
+    <tr><td><a href="#generaluser">GeneralUser GS 2.0.3</a></td><td><span lang="ko">기본 SoundFont 뱅크(© S. Christian Collins, <a href="https://www.schristiancollins.com/">schristiancollins.com</a>). 번들의 <code>Resources/SoundFonts/</code>(Windows는 <code>SoundFonts\</code>)에 들어 있습니다. <b>GeneralUser GS License v2.0</b> — 개인·상업 음악 제작에 제한 없이 쓸 수 있고, 소프트웨어에 넣거나 수정·재배포할 수 있습니다. 동봉된 제3자 음원은 이것뿐입니다.</span><span lang="en">Default SoundFont bank (© S. Christian Collins, <a href="https://www.schristiancollins.com/">schristiancollins.com</a>), in the bundle's <code>Resources/SoundFonts/</code> (<code>SoundFonts\</code> on Windows). <b>GeneralUser GS License v2.0</b>: free for private or commercial music creation, and may be included in software, modified and redistributed. It is the only third-party sound data included.</span></td></tr>
+    <tr><td><span lang="ko">예비 GM 뱅크</span><span lang="en">Fallback GM bank</span></td><td><span lang="ko">뱅크를 하나도 찾지 못했을 때 쓰는 GM 음색은 시작할 때 원본 코드로 합성되며, 별도 음원 라이선스가 없습니다.</span><span lang="en">The GM sounds used when no bank is found are synthesised at start-up by original code; there is no separate sound licence.</span></td></tr>
+    <tr><td><span lang="ko">오버레이 (선택)</span><span lang="en">Overlays (optional)</span></td><td><span lang="ko">Salamander Grand Piano V3(Alexander Holm, FreePats SF2판)는 <b>포함하지 않습니다</b>. 직접 오버레이 폴더에 넣어 쓸 경우 CC-BY 3.0에 따라, 이를 사용한 작업물을 배포할 때 "Salamander Grand Piano by Alexander Holm (CC-BY 3.0)"을 표기하세요.</span><span lang="en">Salamander Grand Piano V3 (Alexander Holm; SF2 edition by FreePats) is <b>not included</b>. If you add it to the overlay folder, CC-BY 3.0 requires crediting "Salamander Grand Piano by Alexander Holm (CC-BY 3.0)" in work you distribute that uses it.</span></td></tr>
+    <tr><td><span lang="ko">직접 불러온 SoundFont</span><span lang="en">SoundFonts you load</span></td><td><span lang="ko">사용자가 불러오는 <code>.sf2</code> 뱅크는 각 뱅크의 라이선스를 따릅니다. 배포·상업 사용 조건은 뱅크 제작자의 안내를 확인하세요.</span><span lang="en">Any <code>.sf2</code> bank you load is covered by its own licence; check its author's terms for redistribution and commercial use.</span></td></tr>
     <tr><td>Roland</td><td><span lang="ko">Roland의 펌웨어, ROM, 샘플 데이터는 사용하지도 포함하지도 않습니다. SC-8850과의 관계는 MIDI 구현과 패널 사용 방식을 모티프로 삼은 것뿐입니다.</span><span lang="en">No Roland firmware, ROM or sample data is used or included. The link to the SC-8850 is only that its MIDI implementation and panel workflow are the motif.</span></td></tr>
     <tr><td><span lang="ko">아이콘·UI</span><span lang="en">Icon and UI</span></td><td><span lang="ko">이 프로젝트를 위해 새로 만든 저작물이며 프로그램과 같은 AGPLv3로 배포됩니다.</span><span lang="en">Original works made for this project, distributed under the same AGPLv3.</span></td></tr>
   </table></div>
@@ -992,7 +994,54 @@ PROVIDE MAINTENANCE, SUPPORT, UPDATES, ENHANCEMENTS, OR MODIFICATIONS.</pre></de
    distributed under the License is distributed on an &quot;AS IS&quot; BASIS,
    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
    See the License for the specific language governing permissions and
-   limitations under the License.</pre></details></article><article class="lic-item" id="agpl"><h3>SoundCompas / JUCE: GNU AGPL v3</h3>
+   limitations under the License.</pre></details></article><article class="lic-item" id="generaluser"><h3>GeneralUser GS 2.0.3</h3>
+<p class="meta">© S. Christian Collins · <b>GeneralUser GS License v2.0</b></p><p class="lic-note"><span lang="ko">기본 SoundFont 뱅크로 번들에 들어 있는 음원 데이터의 라이선스입니다. 프로그램 코드(AGPLv3)와는 별개의 데이터로 함께 배포됩니다.</span><span lang="en">Licence for the sound data shipped in the bundle as the default SoundFont bank. It is distributed alongside the program as separate data, apart from the program code (AGPLv3).</span></p><details><summary><span lang="ko">라이선스 전문 보기</span><span lang="en">Show full licence text</span></summary><pre class="lic">*** GeneralUser GS v2.0.3 ***
+***      License v2.0     ***
+
+** License of the complete work **
+You may use GeneralUser GS without restriction for your own music creation,
+private or commercial. This SoundFont bank is provided to the community free of
+charge. Please feel free to use it in your software projects, and to modify the
+SoundFont bank or its packaging to suit your needs.
+
+** License of contained samples **
+GeneralUser GS inherits the usage rights of the samples contained within, all of
+which allow full use in music production, including the ability to make profit
+from musical recordings created with GeneralUser GS.
+
+Many of the samples are original, but some were taken from other banks freely
+(and legally) available on the Internet from various SoundFont websites. Because
+GeneralUser GS originated as a personal project with no intention for
+publication, I cannot be 100% sure where all of the samples originated, although
+I do know that none of them came from commercially published SoundFont packages
+or sample CDs. Regardless, many &quot;free&quot; SoundFonts available on the web may
+indeed contain samples of questionable origin. My understanding of the
+copyrights of all samples is only as good as the information provided by the
+original sources. If you become aware of any restricted samples being used in
+GeneralUser GS, please let me know so I can replace them.
+
+This uncertainty may concern you if you intend to use GeneralUser GS in a
+commercial software product. That being said, I have never received any
+complaint regarding sample ownership since I published the original GeneralUser
+GS back in 2000, and as far as I am aware, neither have any of the companies
+creating commercial software products using GeneralUser GS.
+
+** More info **
+If you plan to feature GeneralUser GS on your own website, please do not link
+directly to my download files. Either link to my website, or provide your own
+local copy instead.
+
+I hope you enjoy GeneralUser GS! This SoundFont bank is the product of many
+years of hard work.
+
+You can find updates to GeneralUser GS and more of my virtual instruments at:
+http://www.schristiancollins.com
+
+I can be reached via the contact page on my website here:
+https://www.schristiancollins.com/contact
+
+Thank you!
+-~Chris</pre></details></article><article class="lic-item" id="agpl"><h3>SoundCompas / JUCE: GNU AGPL v3</h3>
 <details><summary><span lang="ko">라이선스 전문 보기</span><span lang="en">Show full licence text</span></summary><pre class="lic">                    GNU AFFERO GENERAL PUBLIC LICENSE
                        Version 3, 19 November 2007
 

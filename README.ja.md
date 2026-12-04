@@ -29,7 +29,7 @@
 
 ---
 
-**SoundCompas** は **Roland Sound Canvas SC-8850** をモチーフにした無料の仮想音源モジュールです。64 パート・4 ポート・GS / GM / GM2・GS SysEx・NRPN まで SC-8850 の MIDI インプリメンテーションに沿って動作し、アンバー LCD とジョグダイヤルを備えたハーフラックのフロントパネルを DAW の中に再現しました。音は **SoundFont 2** バンクで鳴らし、初回起動時は内蔵 GM バンクですぐに演奏できます。SC-8850 向けに作られた 64 パートの MIDI ファイルもそのまま再生できます。
+**SoundCompas** は **Roland Sound Canvas SC-8850** をモチーフにした無料の仮想音源モジュールです。64 パート・4 ポート・GS / GM / GM2・GS SysEx・NRPN まで SC-8850 の MIDI インプリメンテーションに沿って動作し、アンバー LCD とジョグダイヤルを備えたハーフラックのフロントパネルを DAW の中に再現しました。音は **SoundFont 2** バンクで鳴らし、実際の楽器を録音して作られた GS 互換バンク **GeneralUser GS 2.0.3** が標準で入っているため、開いてすぐに演奏できます。SC-8850 向けに作られた 64 パートの MIDI ファイルもそのまま再生できます。
 
 > 動作環境：macOS 12 以降（Apple Silicon / Intel）または Windows 10 / 11（x64 / ARM64）· VST3 または AU に対応した DAW、またはスタンドアロンアプリ
 
@@ -57,6 +57,8 @@
 
 ### Windows
 
+> 現在のリリース（0.1.0）は macOS 版のみです。Windows では下の[ソースコードとビルド](#ソースコードとビルド)の手順でビルドするか、今後のリリースで提供されるインストーラーをお使いください。
+
 1. [Releases](https://github.com/jayusop/SoundCompas/releases/latest) から PC に合ったインストーラー（x64 または ARM64）をダウンロードして実行します。
 2. VST3 は `C:\Program Files\Common Files\VST3\` にインストールされます。DAW でプラグインを再スキャンしてください。
 
@@ -66,18 +68,22 @@
 |---|---|
 | 構成 | 64 パート（A01–D16）· 4 ポート（A–D）、パートごとの受信チャンネル、SMF FF 21 によるポート指定に対応 |
 | MIDI | GS SysEx（チェックサム検証）、GS NRPN、GM2 サウンドコントローラー・RPN、ユニバーサル SysEx、SC ディスプレイ SysEx（テキスト・16×16 ドット） |
-| サウンド | SoundFont 2（SF2 2.04 モジュレーター、24 ビット sm24）、内蔵 GM バンク、GS キャピタルトーンへの置き換え |
+| サウンド | SoundFont 2（SF2 2.04 モジュレーター、24 ビット sm24）、標準バンク GeneralUser GS 2.0.3 同梱、オーバーレイバンク（専用ピアノなど）、GS キャピタルトーンへの置き換え |
+| リアリズム | REALISM（OFF / LIGHT / NORMAL / RICH）— ヒューマナイズ、イントネーションのゆらぎ、ベロシティによる音色変化、ピアノのダンパー共鳴（88 弦） |
 | エンジン | 24 タップ windowed-sinc 補間、サンプル単位のゲインランプ、ZDF フィルター、256 ボイス＋フェードアウト用 64 ボイス、ルックアヘッドリミッター |
 | エフェクト | リバーブ 8 種、コーラス 8 種、ディレイ 10 種、2 バンド EQ、インサーション EFX 48 種 |
 | パネル | アンバー LCD（バックライト 4 色）、パートレベルメーター、VALUE ダイヤル、内蔵 SMF プレーヤー、`.sf2` / `.mid` のドラッグ＆ドロップ |
 
 ## サウンドバンク
 
-起動時に次の順で探し、最初に見つかった `.sf2` を読み込みます。パネルの **SF2** ボタンやドラッグ＆ドロップでいつでも切り替えられ、パスは DAW プロジェクトに保存されます。
+標準バンクとして **GeneralUser GS 2.0.3**（S. Christian Collins）がプラグインのバンドルに入っています。実際の楽器のサンプルで作られた GS/SC-88 互換バンクで、再配布が認められています。起動時に次の順で探し、最初に `.sf2` が見つかったフォルダーのバンクを読み込みます（同じフォルダー内では GS 用バンクが優先）。パネルの **SF2** ボタンやドラッグ＆ドロップでいつでも切り替えられ、パスは DAW プロジェクトに保存されます。
 
 1. `~/Library/Application Support/SoundCompas/SoundFonts/`（Windows：`%APPDATA%\SoundCompas\SoundFonts\`）
-2. `~/Library/Application Support/Tablarion/SoundFonts/`（Tablarion / RSE-VST の GM バンク）
-3. 内蔵 GM バンク
+2. プラグイン／アプリのバンドル内の `Resources/SoundFonts/`（Windows は `.exe` の隣の `SoundFonts\`）— GeneralUser GS
+3. `~/Library/Application Support/Tablarion/SoundFonts/`（Tablarion / RSE-VST の GM バンク）
+4. 内蔵 GM バンク（合成波形）
+
+**オーバーレイバンク**：`SoundFonts/Overlays/` フォルダーの `.sf2` はメインバンクの上に重ねて読み込まれ、同じ番号の音色だけを置き換えます。たとえば [FreePats](https://freepats.zenvoid.org/) の **Salamander Grand Piano**（Alexander Holm、CC-BY 3.0、約 1.27 GB、同梱なし）を入れると、ピアノだけが置き換わります。レベルとダイナミクスは自動で合わせられ、SYSTEM ▸ OVERLAY でオン／オフできます。
 
 ## ソースコードとビルド
 
@@ -102,9 +108,9 @@ build-windows.bat arm64    :: ARM64
 
 **無料**で、**GNU AGPL v3 以降**のもとで配布しています。
 
-- 個人・商用を問わず自由に使えます。このプラグインで作った音楽やオーディオは作った人のものです。（読み込んだ SoundFont はそれぞれのライセンスに従います。）
+- 個人・商用を問わず自由に使えます。このプラグインで作った音楽やオーディオは作った人のものです。標準バンクの GeneralUser GS も商用の音楽制作に制限なく使えます。（自分で読み込んだ SoundFont はそれぞれのライセンスに従います。）
 - プラグイン自体を改変・再配布する場合は、ソースコード全体を公開し、AGPLv3 を維持する必要があります。
-- JUCE 8.0.9（AGPLv3）と Steinberg VST3 SDK 3.7.12（GPLv3）をオープンソースライセンスで使用しています。
+- JUCE 8.0.9（AGPLv3）と Steinberg VST3 SDK 3.7.12（GPLv3）をオープンソースライセンスで使用しています。同梱の GeneralUser GS 2.0.3 は GeneralUser GS License v2.0（自由な使用・改変・再配布を許可）に従います。
 
 全文：[LICENSE](LICENSE)（英語原文）· [LICENSE.ko.md](LICENSE.ko.md)（韓国語の案内）· [サードパーティーライセンス](docs/THIRD_PARTY_NOTICES.txt)
 
